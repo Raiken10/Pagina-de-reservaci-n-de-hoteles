@@ -1,0 +1,1485 @@
+[
+    {
+        "pais": "Argentina",
+        "ciudades": [
+            {
+                "nombre": "Buenos Aires",
+                "hoteles": [
+                    "Alvear Palace Hotel",
+                    "Hilton Buenos Aires",
+                    "Fierro Hotel Buenos Aires",
+                    "Palacio Duhau",
+                    "Four Seasons Hotel Buenos Aires",
+                    "Sheraton Buenos Aires",
+                    "NH City Buenos Aires",
+                    "Alvear Palace",
+                    "Faena Hotel",
+                    "Sofitel Recoleta",
+                    "Hotel Madero"
+                ]
+            },
+            {
+                "nombre": "Mendoza",
+                "hoteles": [
+                    "Park Hyatt Mendoza",
+                    "Sheraton Mendoza Hotel",
+                    "Diplomatic Hotel Mendoza",
+                    "Huentala Hotel",
+                    "Mod Hotels Mendoza",
+                    "Diplomatic Hotel",
+                    "Sheraton Mendoza",
+                    "NH Mendoza Cordillera",
+                    "Villaggio Hotel Boutique"
+                ]
+            },
+            {
+                "nombre": "Córdoba",
+                "hoteles": [
+                    "Azur Real Hotel Boutique",
+                    "Windsor Hotel Tower",
+                    "Sheraton Córdoba Hotel",
+                    "NH Panorama",
+                    "Amerian Cordoba Park Suites",
+                    "Sheraton Córdoba",
+                    "NH Córdoba Panorama",
+                    "Windsor Hotel Córdoba",
+                    "Amérian Córdoba Park Hotel",
+                    "Howard Johnson La Cañada"
+                ]
+            },
+            {
+                "nombre": "Rosario",
+                "hoteles": [
+                    "Ros Tower Hotel",
+                    "Esplendor Savoy",
+                    "Dazzler by Wyndham",
+                    "Pullman Rosario",
+                    "Catalinas Park Hotel",
+                    "Plaza Real Hotel"
+                ]
+            },
+            {
+                "nombre": "Bariloche",
+                "hoteles": [
+                    "Llao Llao Hotel & Resort",
+                    "Design Suites",
+                    "Hotel Panamericano Bariloche",
+                    "Cacique Inacayal",
+                    "Alto El Faldeo",
+                    "RH Hoteles Bariloche"
+                ]
+            },
+            {
+                "nombre": "Salta",
+                "hoteles": [
+                    "Alejandro I Hotel",
+                    "Sheraton Salta",
+                    "Design Suites Salta",
+                    "Alejandro I",
+                    "Brizo Salta",
+                    "Hotel Salta"
+                ]
+            }
+        ]
+    },
+    {
+        "pais": "Bolivia",
+        "ciudades": [
+            {
+                "nombre": "La Paz",
+                "hoteles": [
+                    "Hotel Presidente La Paz",
+                    "Atix Hotel",
+                    "Casa Grande Boutique Hotel",
+                    "Hotel Rosario La Paz",
+                    "Stannum Boutique Hotel",
+                    "Hotel Europa"
+                ]
+            },
+            {
+                "nombre": "Sucre",
+                "hoteles": [
+                    "Parador Santa María La Real",
+                    "Hotel de Su Merced",
+                    "Villa Antigua",
+                    "Hotel Parador Santa María",
+                    "Hostal Sucre",
+                    "Hotel Independencia"
+                ]
+            },
+            {
+                "nombre": "Santa Cruz de la Sierra",
+                "hoteles": [
+                    "Los Tajibos Hotel & Convention Center",
+                    "Sheraton Santa Cruz",
+                    "Ventura Inn & Suites",
+                    "Cortez Hotel",
+                    "Hotel Camino Real",
+                    "Fortín Plaza Hotel"
+                ]
+            },
+            {
+                "nombre": "Potosí",
+                "hoteles": [
+                    "Hotel Nacional Potosí",
+                    "Hostal Asunción",
+                    "Hotel Coloso Potosí",
+                    "Gran Hotel Potosí",
+                    "Hotel La Casona Real",
+                    "Hotel Plaza Potosí"
+                ]
+            },
+            {
+                "nombre": "Cochabamba",
+                "hoteles": [
+                    "Cochabamba Plaza Hotel",
+                    "Los Tajibos Cochabamba",
+                    "Hotel Presidente Cochabamba",
+                    "San Francisco Hotel",
+                    "Hotel Dorado Inn",
+                    "La Colonia Hotel & Suites"
+                ]
+            },
+            {
+                "nombre": "Oruro / Tarija",
+                "hoteles": [
+                    "Los hoteles varían por temporada; opciones boutique y alojamientos confortables recomendados para visitas locales."
+                ]
+            }
+        ]
+    },
+    {
+        "pais": "Brasil",
+        "ciudades": [
+            {
+                "nombre": "São Paulo",
+                "hoteles": [
+                    "Hotel Unique",
+                    "Tivoli Mofarrej",
+                    "Emiliano São Paulo",
+                    "Renaissance São Paulo",
+                    "InterContinental São Paulo",
+                    "Hilton Morumbi"
+                ]
+            },
+            {
+                "nombre": "Río de Janeiro",
+                "hoteles": [
+                    "Belmond Copacabana Palace",
+                    "Hotel Fasano Rio",
+                    "Windsor Atlantica",
+                    "Grand Hyatt Rio",
+                    "Hilton Barra",
+                    "Yoo2 Rio"
+                ]
+            },
+            {
+                "nombre": "Salvador",
+                "hoteles": [
+                    "Fera Palace Salvador",
+                    "Pestana Convento do Carmo",
+                    "Costa do Sauípe Resorts",
+                    "Wish Hotel da Bahia",
+                    "Zank by Toque Hotel",
+                    "Deville Prime Salvador"
+                ]
+            },
+            {
+                "nombre": "Fortaleza",
+                "hoteles": [
+                    "Gran Marquise Fortaleza",
+                    "Hotel Villa Blue",
+                    "Carmel Charme Resort",
+                    "Hotel Luzeiros Fortaleza",
+                    "Mareiro Beach Hotel",
+                    "Cumbuco resorts"
+                ]
+            },
+            {
+                "nombre": "Florianópolis",
+                "hoteles": [
+                    "Il Campanario Villaggio Resort",
+                    "Costão do Santinho Resort",
+                    "Hotel Boutique Quinta das Videiras",
+                    "Majestic Palace",
+                    "Novotel Florianópolis",
+                    "Pousadas boutique en Isla de Campeche"
+                ]
+            },
+            {
+                "nombre": "Manaos / Belém (Amazonía)",
+                "hoteles": [
+                    "Tropical Manaus Ecoresort",
+                    "Juma Amazon Lodge",
+                    "Hotels sencillos en Belém con base para tours fluviales"
+                ]
+            }
+        ]
+    },
+    {
+        "pais": "Chile",
+        "ciudades": [
+            {
+                "nombre": "Santiago",
+                "hoteles": [
+                    "Mandarin Oriental, Santiago",
+                    "The Ritz-Carlton, Santiago",
+                    "W Santiago",
+                    "Sheraton Santiago Hotel and Convention Center",
+                    "Hotel Plaza San Francisco",
+                    "Hyatt Centric Las Condes Santiago",
+                    "Renaissance Santiago Hotel",
+                    "The Singular Santiago",
+                    "InterContinental Santiago",
+                    "Hotel Plaza El Bosque",
+                    "NH Collection Plaza Santiago",
+                    "Ritz-Carlton Santiago"
+                ]
+            },
+            {
+                "nombre": "Valparaíso",
+                "hoteles": [
+                    "Hotel Palacio Astoreca",
+                    "Fauna Hotel",
+                    "Casa Higueras",
+                    "Hotel Boutique Gervasoni",
+                    "Zero Hotel",
+                    "Hotel Cirqa",
+                    "Casa Higueras (Valparaíso)",
+                    "Hotel Fauna (Valparaíso)",
+                    "Enjoy Viña del Mar",
+                    "Sheraton Miramar (Viña)",
+                    "Hotel O’Higgins (Viña)"
+                ]
+            },
+            {
+                "nombre": "Concepción",
+                "hoteles": [
+                    "Hotel El Araucano",
+                    "Diego de Almagro Concepción",
+                    "Hotel NH Concepción",
+                    "Enrique’s Boutique (local)",
+                    "Barceló Concepción",
+                    "Local hotels y hostales para viajeros"
+                ]
+            },
+            {
+                "nombre": "Puerto Varas / Región de los Lagos",
+                "hoteles": [
+                    "Hotel Cabaña del Lago",
+                    "Hotel Bellavista",
+                    "Cabañas y lodges boutique alrededor del lago Llanquihue",
+                    "Hotel Edelweiss",
+                    "Hotel Bellavista Puerto Varas",
+                    "Enjoy Puerto Varas"
+                ]
+            },
+            {
+                "nombre": "Punta Arenas / Torres del Paine (Patagonia)",
+                "hoteles": [
+                    "Hotel Cabo de Hornos (Punta Arenas)",
+                    "Hotel Las Torres Patagonia",
+                    "Explora Lodge (Torres del Paine)",
+                    "Hosterías y eco-lodges en la región para trekking y naturaleza",
+                    "Remota Lodge & Spa",
+                    "Locales y refugios de montaña para trekking"
+                ]
+            },
+            {
+                "nombre": "La Serena / Coquimbo",
+                "hoteles": [
+                    "Enjoy Coquimbo",
+                    "Hotel Boutique Casa del Mar",
+                    "Serena Suite Hotel",
+                    "Locales de alojamiento y hostales para turismo costero",
+                    "Hotel Costa Real (Coquimbo)",
+                    "Pousadas y cabañas cerca de Valle del Elqui"
+                ]
+            }
+        ]
+    },
+    {
+        "pais": "Colombia",
+        "ciudades": [
+            {
+                "nombre": "Bogotá",
+                "hoteles": [
+                    "Hotel Tequendama",
+                    "Grand Hyatt Bogotá",
+                    "Sofitel Bogotá Victoria Regia",
+                    "W Bogotá",
+                    "Hilton Bogotá",
+                    "JW Marriott Hotel Bogotá",
+                    "Click Clack Hotel Bogotá",
+                    "Hilton Bogotá Corferias",
+                    "Casa Dann Carlton",
+                    "Movich Hotel"
+                ]
+            },
+            {
+                "nombre": "Medellín",
+                "hoteles": [
+                    "Elcielo Hotel & Restaurant",
+                    "The Click Clack Hotel Medellín",
+                    "Medellin Marriott Hotel",
+                    "Novotel Medellín El Tesoro",
+                    "Diez Hotel Categoría Colombia",
+                    "Hotel San Fernando Plaza",
+                    "Dann Carlton Medellín",
+                    "InterContinental Medellín",
+                    "NH Collection Medellín",
+                    "Diez Hotel Category",
+                    "Estelar Milla de Oro"
+                ]
+            },
+            {
+                "nombre": "Cartagena",
+                "hoteles": [
+                    "Hotel Charleston Santa Teresa Cartagena",
+                    "Sofitel Legend Santa Clara Cartagena",
+                    "Hotel Caribe By Faranda Grand",
+                    "Hyatt Regency Cartagena",
+                    "Decameron Cartagena",
+                    "Estelar Cartagena de Indias Hotel & Convention Center",
+                    "Hotel Las Américas Casa de Playa",
+                    "Sofitel Santa Clara",
+                    "Charleston Santa Teresa",
+                    "Hotel Caribe By Faranda",
+                    "Movich Cartagena",
+                    "Casa San Agustín"
+                ]
+            },
+            {
+                "nombre": "Cali",
+                "hoteles": [
+                    "InterContinental Cali",
+                    "Spiwak Chipichape",
+                    "Hotel Obelisco",
+                    "Marriott Cali",
+                    "NH Cali Royal",
+                    "Hotel Dann Carlton Cali"
+                ]
+            },
+            {
+                "nombre": "Santa Marta / Parque Tayrona",
+                "hoteles": [
+                    "Irotama Resort",
+                    "Santorini Hotel",
+                    "Zuana Beach Resort",
+                    "Hotel Boutique Don Pepe",
+                    "Eco-lodges para acceder al Parque Tayrona",
+                    "Casa de Leda"
+                ]
+            },
+            {
+                "nombre": "San Andrés",
+                "hoteles": [
+                    "Hotel Casablanca",
+                    "Decameron Isleño",
+                    "Hotel Arena Blanca",
+                    "Sol Caribe Campo",
+                    "Hotel Bahia Sardina",
+                    "Hotel Royal Decameron Isleño"
+                ]
+            }
+        ]
+    },
+    {
+        "pais": "México",
+        "ciudades": [
+            {
+                "nombre": "Ciudad de México",
+                "hoteles": [
+                    "Gran Hotel Ciudad de México",
+                    "Four Seasons Hotel Mexico City",
+                    "St. Regis Mexico City",
+                    "Hotel Geneve",
+                    "Barceló México Reforma",
+                    "Hilton Mexico City Reforma",
+                    "Hyatt Regency Mexico City"
+                ]
+            },
+            {
+                "nombre": "Cancún",
+                "hoteles": [
+                    "Live Aqua Beach Resort Cancún",
+                    "Le Blanc Spa Resort Cancún",
+                    "Hard Rock Hotel Cancún",
+                    "Hyatt Ziva Cancún",
+                    "Nizuc Resort & Spa",
+                    "Secrets The Vine Cancún",
+                    "Paradisus Cancún"
+                ]
+            },
+            {
+                "nombre": "Guadalajara",
+                "hoteles": [
+                    "Hotel Demetria",
+                    "Riu Plaza Guadalajara",
+                    "Hard Rock Hotel Guadalajara",
+                    "Westin Guadalajara",
+                    "Quinta Real Guadalajara",
+                    "Hilton Guadalajara Midtown",
+                    "Hyatt Regency Andares Guadalajara"
+                ]
+            }
+        ]
+    },
+    {
+        "pais": "Perú",
+        "ciudades": [
+            {
+                "nombre": "Lima",
+                "hoteles": [
+                    "JW Marriott Hotel Lima",
+                    "Miraflores Park, A Belmond Hotel",
+                    "Swissotel Lima",
+                    "The Westin Lima Hotel & Convention Center",
+                    "Sheraton Lima Hotel & Convention Center",
+                    "Hotel B",
+                    "Country Club Lima Hotel",
+                    "Belmond Miraflores Park",
+                    "JW Marriott Lima",
+                    "Hotel B (Barranco)"
+                ]
+            },
+            {
+                "nombre": "Cusco",
+                "hoteles": [
+                    "Monasterio, A Belmond Hotel, Cusco",
+                    "JW Marriott El Convento Cusco",
+                    "Palacio del Inka, A Luxury Collection Hotel",
+                    "Casa Andina Premium Cusco",
+                    "Novotel Cusco",
+                    "Hotel San Agustin Plaza",
+                    "Aranwa Cusco Boutique Hotel",
+                    "Belmond Hotel Monasterio",
+                    "Palacio del Inka",
+                    "Inkaterra La Casona"
+                ]
+            },
+            {
+                "nombre": "Machu Picchu (Aguas Calientes / Machu Picchu Pueblo)",
+                "hoteles": [
+                    "Belmond Sanctuary Lodge",
+                    "Inkaterra Machu Picchu Pueblo",
+                    "Tierra Viva Machu Picchu"
+                ]
+            },
+            {
+                "nombre": "Arequipa",
+                "hoteles": [
+                    "Hotel Libertador Arequipa",
+                    "Casa Andina Premium",
+                    "Katari Hotel"
+                ]
+            },
+            {
+                "nombre": "Puno / Lago Titicaca",
+                "hoteles": [
+                    "Titilaka",
+                    "Libertador Lake Titicaca",
+                    "Posadas regionales en islas (Taquile, Amantaní)"
+                ]
+            },
+            {
+                "nombre": "Trujillo / Chiclayo (norte arqueológico)",
+                "hoteles": [
+                    "Costa del Sol Wyndham Trujillo",
+                    "Hotel Libertador Trujillo",
+                    "Hoteles boutique en Huanchaco (surf y cultura)"
+                ]
+            }
+        ]
+    },
+    {
+        "pais": "Costa Rica",
+        "ciudades": [
+            {
+                "nombre": "San José",
+                "hoteles": [
+                    "Grano de Oro Hotel",
+                    "Real InterContinental San José",
+                    "Hotel Presidente",
+                    "Park Inn by Radisson",
+                    "Costa Rica Marriott Hotel (Escazú cercano)",
+                    "Barcelo San José Palacio"
+                ]
+            },
+            {
+                "nombre": "Guanacaste (Playas)",
+                "hoteles": [
+                    "Four Seasons Resort Costa Rica (Papagayo)",
+                    "Andaz Costa Rica Resort",
+                    "The Westin Playa Conchal",
+                    "JW Marriott Guanacaste",
+                    "Secrets Papagayo",
+                    "Occidental Papagayo (o similar)"
+                ]
+            },
+            {
+                "nombre": "Arenal / La Fortuna",
+                "hoteles": [
+                    "Nayara Gardens",
+                    "Tabacón Thermal Resort & Spa",
+                    "Arenal Kioro Suites & Spa",
+                    "Springs Resort & Spa",
+                    "Hotel Los Lagos",
+                    "Volcano Lodge"
+                ]
+            },
+            {
+                "nombre": "Monteverde (bosque nuboso)",
+                "hoteles": [
+                    "Hotel Belmar",
+                    "Monteverde Lodge & Gardens",
+                    "Selvatura Park Lodges (cercanos)",
+                    "Cabinas y eco-lodges boutique",
+                    "Trapp Family Lodge",
+                    "Hotel Ficus Sunset Suites"
+                ]
+            },
+            {
+                "nombre": "Puerto Viejo / Limón (costa Caribe)",
+                "hoteles": [
+                    "Le Cameleon Boutique Hotel",
+                    "Hotel Banana Azul",
+                    "Le Cameleon Hotel",
+                    "Punta Uva lodges",
+                    "Mangrove eco-lodges",
+                    "Hotel Cocles"
+                ]
+            },
+            {
+                "nombre": "Tamarindo / Playas del Pacífico",
+                "hoteles": [
+                    "JW Marriott Guanacaste (cercano)",
+                    "Tamarindo Diria Beach Resort",
+                    "Hotel Capitán Suizo",
+                    "Langosta Beach Club (cercano)",
+                    "W Costa Rica (Guanacaste)",
+                    "Villas y boutique hotels frente a la playa"
+                ]
+            }
+        ]
+    },
+    {
+        "pais": "Cuba",
+        "ciudades": [
+            {
+                "nombre": "La Habana",
+                "hoteles": [
+                    "Hotel Nacional de Cuba",
+                    "Iberostar Parque Central",
+                    "Gran Hotel Manzana Kempinski",
+                    "Hotel Saratoga",
+                    "Hotel Telegrafo",
+                    "Melia Cohiba"
+                ]
+            },
+            {
+                "nombre": "Varadero",
+                "hoteles": [
+                    "Melia Varadero",
+                    "Iberostar Varadero",
+                    "Royalton Hicacos (si disponible)",
+                    "Blau Varadero",
+                    "Starfish Varadero",
+                    "Hotel Sol Palmeras"
+                ]
+            },
+            {
+                "nombre": "Trinidad",
+                "hoteles": [
+                    "Iberostar Grand Trinidad (si opera)",
+                    "Hotel Iberostar Trinidad",
+                    "Brisas Trinidad del Mar",
+                    "Anónimo boutique hotels y casas particulares",
+                    "La Botija Hotel Boutique",
+                    "Casas particulares (homestays)"
+                ]
+            },
+            {
+                "nombre": "Santiago de Cuba",
+                "hoteles": [
+                    "Melia Santiago de Cuba",
+                    "Casa Granda",
+                    "Brisas Sierra Mar",
+                    "Hotel Meliá Santiago",
+                    "Local boutique hotels y casas particulares",
+                    "Hostales y pensiones con encanto local"
+                ]
+            },
+            {
+                "nombre": "Cienfuegos",
+                "hoteles": [
+                    "Hotel Jagua",
+                    "Hotel Rancho Luna (playa cercana)",
+                    "Locales boutique y casas para turistas",
+                    "Hostales céntricos",
+                    "Hotel Barceló (si disponible)",
+                    "Posadas privadas recomendadas por guías locales"
+                ]
+            },
+            {
+                "nombre": "Holguín / Guardalavaca",
+                "hoteles": [
+                    "Playa Pesquero Resort (Guardalavaca)",
+                    "Hotel Brisas Guardalavaca",
+                    "Local hotels y eco-lodges en la región",
+                    "Hostales y casas particulares en Holguín",
+                    "Cayo Saetía (si acceso)",
+                    "Hoteles locales con oferta de buceo y snorkel"
+                ]
+            }
+        ]
+    },
+    {
+        "pais": "República Dominicana",
+        "ciudades": [
+            {
+                "nombre": "Punta Cana",
+                "hoteles": [
+                    "Hard Rock Hotel & Casino Punta Cana",
+                    "Excellence Punta Cana",
+                    "Barceló Bávaro Palace",
+                    "Breathless Punta Cana",
+                    "Majestic Colonial Punta Cana",
+                    "Secrets Cap Cana"
+                ]
+            },
+            {
+                "nombre": "Santo Domingo",
+                "hoteles": [
+                    "JW Marriott Santo Domingo",
+                    "Billini Hotel",
+                    "Renaissance Santo Domingo Jaragua Hotel",
+                    "Hodelpa Nicolas de Ovando",
+                    "Catalonia Santo Domingo",
+                    "Sheraton Santo Domingo"
+                ]
+            },
+            {
+                "nombre": "Puerto Plata",
+                "hoteles": [
+                    "Iberostar Costa Dorada",
+                    "VH Gran Ventana Beach Resort",
+                    "Hotel Casa Colonial",
+                    "BlueBay Villas Doradas",
+                    "Paradise Village Beach Resort",
+                    "Locales y pequeños resorts orientados al turismo de aventura"
+                ]
+            },
+            {
+                "nombre": "La Romana / Bayahibe",
+                "hoteles": [
+                    "Casa de Campo Resort & Villas",
+                    "Iberostar Hacienda Dominicus (Bayahibe)",
+                    "Lopesan Villa del Conde (si aplica)",
+                    "Small boutique hotels en Altos de Chavón",
+                    "Villa La Romana (resorts)",
+                    "Eco-lodges y tours para Isla Saona"
+                ]
+            },
+            {
+                "nombre": "Samaná / Las Terrenas",
+                "hoteles": [
+                    "Sublime Samana Hotel & Residences",
+                    "Bahia Principe Luxury Samana",
+                    "Luxury boutique hotels en Las Terrenas",
+                    "Locales con enfoque eco-turístico y playas vírgenes",
+                    "Alquileres vacacionales de alta gama en la península",
+                    "Resorts con acceso a observación de ballenas (según temporada)"
+                ]
+            },
+            {
+                "nombre": "Cabarete / Kiteboarding",
+                "hoteles": [
+                    "Viva Wyndham Tangerine",
+                    "Kiteboarding lodges y escuelas con alojamiento",
+                    "Small boutique hotels y hostales con ambiente surf",
+                    "Locales con actividades acuáticas y vida nocturna",
+                    "Villas y alquileres de vacaciones para grupos",
+                    "Resorts medianos con servicios y entretenimiento"
+                ]
+            }
+        ]
+    },
+    {
+        "pais": "Ecuador",
+        "ciudades": [
+            {
+                "nombre": "Quito",
+                "hoteles": [
+                    "Plaza Grande Hotel",
+                    "Swissôtel Quito",
+                    "JW Marriott Quito",
+                    "Dann Carlton Quito",
+                    "Hotel Patio Andaluz",
+                    "Hotel Reina Isabel"
+                ]
+            },
+            {
+                "nombre": "Guayaquil",
+                "hoteles": [
+                    "Hotel Oro Verde Guayaquil",
+                    "Hilton Colon Guayaquil",
+                    "Wyndham Guayaquil",
+                    "Courtyard by Marriott Guayaquil",
+                    "Sonesta Hotel Guayaquil",
+                    "Hotel del Parque"
+                ]
+            },
+            {
+                "nombre": "Cuenca",
+                "hoteles": [
+                    "Hotel Boutique Santa Lucía",
+                    "Mansion Alcazar",
+                    "Hotel Oro Verde Cuenca",
+                    "Hotel Santa Lucía (Local)",
+                    "Hostales boutique",
+                    "Casas patrimoniales convertidas en hoteles pequeños"
+                ]
+            },
+            {
+                "nombre": "Baños / Ambato (Aventura)",
+                "hoteles": [
+                    "Luna Runtun (Baños)",
+                    "Hostales y eco-lodges para actividades de aventura",
+                    "Pueblos con cabañas y alojamientos rústicos cerca de cascadas",
+                    "Hosterías locales para turismo de naturaleza",
+                    "Hoteles familiares con acceso a deportes de aventura",
+                    "Termas y alojamientos con spa natural"
+                ]
+            },
+            {
+                "nombre": "Galápagos (Santa Cruz, San Cristóbal)",
+                "hoteles": [
+                    "Finch Bay Eco Hotel (Santa Cruz)",
+                    "Iguana Crossing (Puerto Ayora)",
+                    "Hotel Isla de la Plata (San Cristóbal)",
+                    "Small eco-lodges y cruceros de expedición",
+                    "Hoteles con políticas de conservación y tours certificados",
+                    "Alojamiento en hostales y hoteles para diferentes presupuestos"
+                ]
+            },
+            {
+                "nombre": "Manta / Salinas (playa)",
+                "hoteles": [
+                    "Decameron Isla del Sol (Salinas)",
+                    "Hotel Oro Verde Manta",
+                    "Hostales y hoteles orientados a surf y pesca deportiva",
+                    "Resorts locales con actividades acuáticas",
+                    "Hoteles céntricos para negocios y turismo costero",
+                    "Lodges para pesca deportiva y excursiones marinas"
+                ]
+            }
+        ]
+    },
+    {
+        "pais": "El Salvador",
+        "ciudades": [
+            {
+                "nombre": "San Salvador",
+                "hoteles": [
+                    "Real InterContinental San Salvador",
+                    "Barcelo San Salvador",
+                    "Crowne Plaza San Salvador",
+                    "Sheraton Presidente San Salvador",
+                    "Clarion Suites",
+                    "Hotel Conquistador"
+                ]
+            },
+            {
+                "nombre": "Suchitoto / Ruta de Paz (cultural)",
+                "hoteles": [
+                    "Hotel Los Almendros de San Lorenzo",
+                    "Posadas y casas boutique",
+                    "Pequeños hoteles rurales para tranquilidad",
+                    "Hostales céntricos con buena atención turística",
+                    "Eco-lodges cerca de lagos y ríos",
+                    "Hosterías locales recomendadas por guías"
+                ]
+            },
+            {
+                "nombre": "La Libertad / Playas (surf)",
+                "hoteles": [
+                    "Hoteles y hostales para surfistas en El Tunco",
+                    "Villas y pequeños resorts en playa El Zonte y playa La Libertad",
+                    "Resorts familiares y posadas en la costa",
+                    "Hoteles con escuelas de surf y actividades acuáticas",
+                    "Alojamientos con acceso a gastronomía costera",
+                    "Hostales boutique y guesthouses frente al mar"
+                ]
+            },
+            {
+                "nombre": "Santa Ana (ruta de cafés y volcanes)",
+                "hoteles": [
+                    "Hoteles boutique en la ciudad colonial",
+                    "Hosterías rurales en los alrededores del volcán Izalco y Coatepeque",
+                    "Posadas y casas rurales con servicios básicos",
+                    "Pequeños hoteles con encanto histórico",
+                    "Alojamientos para senderismo y aventura",
+                    "Eco-lodges y fincas turísticas cercanas"
+                ]
+            },
+            {
+                "nombre": "San Miguel",
+                "hoteles": [
+                    "Hoteles céntricos y de cadena para viajeros de negocios",
+                    "Posadas y hostales para turismo cultural",
+                    "Hoteles con buena relación calidad-precio",
+                    "Opciónes para eventos y conferencias",
+                    "Pequeñas casas boutique en el centro histórico",
+                    "Alojamientos para turistas en ruta"
+                ]
+            },
+            {
+                "nombre": "Playas del Pacífico (costas sur y centro)",
+                "hoteles": [
+                    "Resorts y posadas en playas populares para surf y vacaciones",
+                    "Hosterías familiares con servicios básicos",
+                    "Alojamientos boutique para descanso y ecoturismo",
+                    "Hoteles con escuelas de surf y deportes acuáticos",
+                    "Villas vacacionales para grupos y familias",
+                    "Eco-lodges y campings organizados para turismo activo"
+                ]
+            }
+        ]
+    },
+    {
+        "pais": "Guatemala",
+        "ciudades": [
+            {
+                "nombre": "Ciudad de Guatemala",
+                "hoteles": [
+                    "Hyatt Centric / Westin (según oferta)",
+                    "Real InterContinental Guatemala",
+                    "Barcelo Guatemala City"
+                ]
+            },
+            {
+                "nombre": "Antigua Guatemala",
+                "hoteles": [
+                    "Hotel Casa Santo Domingo",
+                    "Porta Hotel Antigua",
+                    "El Convento Boutique Hotel"
+                ]
+            },
+            {
+                "nombre": "Lake Atitlán (Panajachel / San Pedro / Santiago)",
+                "hoteles": [
+                    "Hotel Atitlán (Panajachel)",
+                    "Casa Palopó (La Casa)",
+                    "Posadas y eco-lodges en pueblos indígenas"
+                ]
+            },
+            {
+                "nombre": "Quetzaltenango (Xela)",
+                "hoteles": [
+                    "Hotel Modelo",
+                    "Hotel Gran Centenario",
+                    "Hoteles boutique cerca de fuentes termales"
+                ]
+            },
+            {
+                "nombre": "Flores / Tikal",
+                "hoteles": [
+                    "Jungle Lodge / Eco-lodges cerca de Tikal",
+                    "Hotel Isla de Flores",
+                    "Resorts cercanos con excursiones"
+                ]
+            },
+            {
+                "nombre": "Chichicastenango / Ruta Maya",
+                "hoteles": [
+                    "Posadas locales y hoteles boutique para mercados tradicionales",
+                    "Hospedajes con servicios de guía cultural",
+                    "Opciones económicas y familiares"
+                ]
+            }
+        ]
+    },
+    {
+        "pais": "Honduras",
+        "ciudades": [
+            {
+                "nombre": "Tegucigalpa",
+                "hoteles": [
+                    "Real InterContinental Tegucigalpa",
+                    "Clarion Tegucigalpa",
+                    "Tower Inn"
+                ]
+            },
+            {
+                "nombre": "San Pedro Sula",
+                "hoteles": [
+                    "Real InterContinental San Pedro Sula",
+                    "Barceló San Pedro Sula",
+                    "Hotel Copantl"
+                ]
+            },
+            {
+                "nombre": "Roatán (Islas de la Bahía)",
+                "hoteles": [
+                    "Anthony’s Key Resort",
+                    "Mayan Princess Beach & Dive Resort",
+                    "Infinity Bay Spa & Beach Resort"
+                ]
+            },
+            {
+                "nombre": "La Ceiba",
+                "hoteles": [
+                    "Resort y eco-lodges cerca de parques nacionales",
+                    "Hoteles para expediciones a Pico Bonito",
+                    "Opciones de alojamiento frente a la bahía"
+                ]
+            },
+            {
+                "nombre": "Utila",
+                "hoteles": [
+                    "Resorts y hostales para buceadores y mochileros",
+                    "Eco-lodges y posadas sencillas",
+                    "Hoteles con paquetes de buceo"
+                ]
+            },
+            {
+                "nombre": "Comayagua",
+                "hoteles": [
+                    "Hoteles boutique y opciones céntricas para turismo cultural",
+                    "Posadas y hospedajes locales",
+                    "Hoteles funcionales para visitas históricas"
+                ]
+            }
+        ]
+    },
+    {
+        "pais": "Nicaragua",
+        "ciudades": [
+            {
+                "nombre": "Managua",
+                "hoteles": [
+                    "Barcelo Managua",
+                    "Camino Real Managua",
+                    "Hotel Seminole"
+                ]
+            },
+            {
+                "nombre": "Granada",
+                "hoteles": [
+                    "Hotel Plaza Colón",
+                    "La Gran Francia",
+                    "Hotel Dario"
+                ]
+            },
+            {
+                "nombre": "León",
+                "hoteles": [
+                    "Hotel El Convento",
+                    "Hotel Los Faroles",
+                    "Posadas coloniales en el casco antiguo"
+                ]
+            },
+            {
+                "nombre": "San Juan del Sur",
+                "hoteles": [
+                    "Morgan’s Rock",
+                    "Pelican Eyes Resort",
+                    "Boutique hotels y hostales para surfistas"
+                ]
+            },
+            {
+                "nombre": "Ometepe (isla volcánica)",
+                "hoteles": [
+                    "Casa de Ometepe (eco-lodge)",
+                    "Posadas locales con servicios para excursiones",
+                    "Hoteles boutique con vistas al lago"
+                ]
+            },
+            {
+                "nombre": "Estelí / Matagalpa (ecoturismo)",
+                "hoteles": [
+                    "Eco-lodges y hoteles orientados a naturaleza y café",
+                    "Hospedajes rurales con encanto local",
+                    "Hoteles cómodos para explorar reservas"
+                ]
+            }
+        ]
+    },
+    {
+        "pais": "Panamá",
+        "ciudades": [
+            {
+                "nombre": "Ciudad de Panamá",
+                "hoteles": [
+                    "American Trade Hotel (Casco Viejo)",
+                    "Waldorf Astoria / JW Marriott (según oferta)",
+                    "Hilton Panama"
+                ]
+            },
+            {
+                "nombre": "Bocas del Toro",
+                "hoteles": [
+                    "Red Frog Beach Island Resort",
+                    "Punta Caracol Acqua Lodge",
+                    "Eco-lodges en islas"
+                ]
+            },
+            {
+                "nombre": "Boquete",
+                "hoteles": [
+                    "Hotel Panamonte",
+                    "Valle Escondido Resort",
+                    "Boutique lodges en cafetales"
+                ]
+            },
+            {
+                "nombre": "San Blas (Guna Yala)",
+                "hoteles": [
+                    "Cabañas y eco-lodges en islas",
+                    "Tours combinados con hospedaje en islotes",
+                    "Posadas simples con enfoque comunitario"
+                ]
+            },
+            {
+                "nombre": "Colón / Portobelo",
+                "hoteles": [
+                    "Hoteles para visitas a arrecifes y sitios históricos",
+                    "Hospedajes sencillos y hostales cerca de puertos",
+                    "Lodges y posadas con transporte a islas"
+                ]
+            },
+            {
+                "nombre": "Pedasí (península Azuero)",
+                "hoteles": [
+                    "Boutique hotels y villas frente al mar",
+                    "Resorts pequeños para surf y pesca",
+                    "Posadas con servicios para ecoturismo"
+                ]
+            }
+        ]
+    },
+    {
+        "pais": "Paraguay",
+        "ciudades": [
+            {
+                "nombre": "Asunción",
+                "hoteles": [
+                    "Bourbon Asunción Convention Hotel",
+                    "Hotel Guaraní Asunción",
+                    "Crowne Plaza / Excelsior (según oferta)"
+                ]
+            },
+            {
+                "nombre": "Ciudad del Este",
+                "hoteles": [
+                    "Hoteles funcionales para turismo de compras",
+                    "Bourbon Cataratas (zona cercana a Iguazú)",
+                    "Posadas y hoteles céntricos para viajeros"
+                ]
+            },
+            {
+                "nombre": "Encarnación",
+                "hoteles": [
+                    "Hoteles frente al río Paraná",
+                    "Posadas con acceso a la playa del río",
+                    "Hoteles modestos y funcionales"
+                ]
+            },
+            {
+                "nombre": "San Bernardino / Areguá (turismo local)",
+                "hoteles": [
+                    "Resorts y hosterías en lagos y zonas de fin de semana",
+                    "Posadas boutique para escapadas"
+                ]
+            },
+            {
+                "nombre": "Villarrica / Caazapá (regiones)",
+                "hoteles": [
+                    "Hoteles regionales para turistas que exploran la sierra",
+                    "Hospedajes rurales y eco-lodges"
+                ]
+            },
+            {
+                "nombre": "Ñemby / Luque (áreas cercanas al aeropuerto)",
+                "hoteles": [
+                    "Hoteles cercanos al aeropuerto Silvio Pettirossi",
+                    "Opciones corporativas y prácticas"
+                ]
+            }
+        ]
+    },
+    {
+        "pais": "Uruguay",
+        "ciudades": [
+            {
+                "nombre": "Montevideo",
+                "hoteles": [
+                    "Sofitel Montevideo Casino Carrasco & Spa",
+                    "Hyatt Centric Montevideo",
+                    "Alma Histórica Boutique Hotel"
+                ]
+            },
+            {
+                "nombre": "Punta del Este",
+                "hoteles": [
+                    "Conrad Punta del Este Resort & Casino",
+                    "Fasano Punta del Este",
+                    "Enjoy Punta del Este"
+                ]
+            },
+            {
+                "nombre": "Colonia del Sacramento",
+                "hoteles": [
+                    "Charco Hotel",
+                    "Sheraton Colonia Golf & Spa",
+                    "Posadas coloniales con encanto"
+                ]
+            },
+            {
+                "nombre": "Carmelo",
+                "hoteles": [
+                    "Bodega boutique hotels y estancias vinícolas",
+                    "Posadas frente al río con encanto"
+                ]
+            },
+            {
+                "nombre": "Piriápolis",
+                "hoteles": [
+                    "Hoteles frente a la playa y resorts pequeños",
+                    "Hosterías tradicionales para veraneo"
+                ]
+            },
+            {
+                "nombre": "Rocha (La Paloma / José Ignacio)",
+                "hoteles": [
+                    "Posadas y boutique hotels en José Ignacio",
+                    "Hoteles y cabañas en La Paloma"
+                ]
+            }
+        ]
+    },
+    {
+        "pais": "Venezuela",
+        "ciudades": [
+            {
+                "nombre": "Caracas",
+                "hoteles": [
+                    "Hotel Tamanaco (Gran Meliá)",
+                    "Renaissance Caracas La Castellana",
+                    "Pestana Caracas (si opera)"
+                ]
+            },
+            {
+                "nombre": "Margarita (Pampatar / Porlamar)",
+                "hoteles": [
+                    "Resort todo incluido en la isla",
+                    "Posadas y hoteles regionales",
+                    "Hoteles boutique en zonas vacacionales"
+                ]
+            },
+            {
+                "nombre": "Mérida",
+                "hoteles": [
+                    "Hotel boutique en la sierra",
+                    "Hosterías con encanto local",
+                    "Posadas para excursions al Pico Bolívar"
+                ]
+            },
+            {
+                "nombre": "Coro / Paraguaná",
+                "hoteles": [
+                    "Hoteles costeros para turismo de playa y patrimonio",
+                    "Posadas regionales con servicios básicos"
+                ]
+            },
+            {
+                "nombre": "Los Roques (archipiélago)",
+                "hoteles": [
+                    "Posadas y eco-lodges frente a playas prístinas (varía temporada)",
+                    "Lodges con enfoque en buceo y pesca deportiva"
+                ]
+            },
+            {
+                "nombre": "Puerto La Cruz / Anzoátegui",
+                "hoteles": [
+                    "Hoteles frente al mar y resorts locales",
+                    "Opciones para excursions a islas cercanas"
+                ]
+            }
+        ]
+    },
+    {
+        "pais": "Belize",
+        "ciudades": [
+            {
+                "nombre": "Belize City",
+                "hoteles": [
+                    "Radisson Fort George (o similar)",
+                    "Best Western Belize Biltmore Plaza",
+                    "Hotels céntricos y funcionales para tránsito"
+                ]
+            },
+            {
+                "nombre": "San Pedro (Ambergris Caye)",
+                "hoteles": [
+                    "Victoria House",
+                    "Ramon’s Village",
+                    "Victoria House Beach Resort & Spa"
+                ]
+            },
+            {
+                "nombre": "Caye Caulker",
+                "hoteles": [
+                    "Posadas y hostales orientados a buceo y mochileros",
+                    "The Lazy Lizard (bar/hotel area)",
+                    "Boutique hotels pequeños frente al mar"
+                ]
+            },
+            {
+                "nombre": "San Ignacio",
+                "hoteles": [
+                    "Ka’ana Boutique Resort",
+                    "Rock ‘n’ River",
+                    "Hoteles céntricos con paquetes a ruinas"
+                ]
+            },
+            {
+                "nombre": "Placencia",
+                "hoteles": [
+                    "Beachfront resorts y posadas",
+                    "Villas privadas y hoteles boutique"
+                ]
+            },
+            {
+                "nombre": "Hopkins",
+                "hoteles": [
+                    "Lodges y eco-resorts con foco en cultura garífuna y naturaleza",
+                    "Posadas frente al mar y servicios para tours"
+                ]
+            }
+        ]
+    },
+    {
+        "pais": "Haiti",
+        "ciudades": [
+            {
+                "nombre": "Puerto Príncipe",
+                "hoteles": [
+                    "Hotel Montana (según operatividad)",
+                    "NH Haiti El Rancho (si opera)",
+                    "Hotels boutique y posadas céntricas (disponibilidad variable)"
+                ]
+            },
+            {
+                "nombre": "Cap-Haïtien",
+                "hoteles": [
+                    "Hotel Mont-Joli",
+                    "Posadas frente al mar"
+                ]
+            },
+            {
+                "nombre": "Jacmel",
+                "hoteles": [
+                    "Hotels boutique artísticos",
+                    "Hostales culturales y posadas"
+                ]
+            },
+            {
+                "nombre": "Gonaïves / Les Cayes",
+                "hoteles": [
+                    "Hoteles locales funcionales para viajeros",
+                    "Posadas y hospedajes comunitarios"
+                ]
+            },
+            {
+                "nombre": "Île-à-Vache (turismo en islas)",
+                "hoteles": [
+                    "Pequeñas posadas y eco-lodges"
+                ]
+            },
+            {
+                "nombre": "Kenscoff / Plaine du Cul-de-Sac (áreas montañosas)",
+                "hoteles": [
+                    "Hospedajes rurales y eco-lodges con vistas"
+                ]
+            }
+        ]
+    },
+    {
+        "pais": "Guyana",
+        "ciudades": [
+            {
+                "nombre": "Georgetown",
+                "hoteles": [
+                    "Cara Lodge / Pegasus Hotel",
+                    "Hotels boutique y alojamientos céntricos"
+                ]
+            },
+            {
+                "nombre": "Lethem / Region Rupununi",
+                "hoteles": [
+                    "Lodges de safari y eco-lodges"
+                ]
+            },
+            {
+                "nombre": "Bartica / Essequibo",
+                "hoteles": [
+                    "Lodges de río y hospedajes para ecoturismo"
+                ]
+            },
+            {
+                "nombre": "Mabaruma / North West",
+                "hoteles": [
+                    "Hospedajes básicos para visitas remotas"
+                ]
+            },
+            {
+                "nombre": "New Amsterdam / Berbice",
+                "hoteles": [
+                    "Hoteles locales y posadas"
+                ]
+            },
+            {
+                "nombre": "Mahdia (interior)",
+                "hoteles": [
+                    "Lodges para excursiones a minería y selva"
+                ]
+            }
+        ]
+    },
+    {
+        "pais": "Surinam",
+        "ciudades": [
+            {
+                "nombre": "Paramaribo",
+                "hoteles": [
+                    "Torarica Resort",
+                    "Courtyard by Marriott Paramaribo (según oferta)",
+                    "Boutique hotels en casco histórico"
+                ]
+            },
+            {
+                "nombre": "Nieuw Nickerie",
+                "hoteles": [
+                    "Hoteles locales frente al río Corantijn"
+                ]
+            },
+            {
+                "nombre": "Brokopondo / Brownsberg (ecoturismo)",
+                "hoteles": [
+                    "Lodges y eco-albergues para explorar la selva"
+                ]
+            },
+            {
+                "nombre": "Albina / Ilha",
+                "hoteles": [
+                    "Hospedajes sencillos para viajeros fronterizos"
+                ]
+            },
+            {
+                "nombre": "Marowijne region",
+                "hoteles": [
+                    "Lodges y posadas para turismo cultural"
+                ]
+            },
+            {
+                "nombre": "Sipaliwini (interior)",
+                "hoteles": [
+                    "Lodges remotos con enfoque en naturaleza"
+                ]
+            }
+        ]
+    },
+    {
+        "pais": "Guayana Francesa",
+        "ciudades": [
+            {
+                "nombre": "Cayena (Cayenne)",
+                "hoteles": [
+                    "Hotels céntricos y posadas con influencia francesa",
+                    "Hosterías boutique en casco urbano",
+                    "Resorts y alojamientos cerca de la costa"
+                ]
+            },
+            {
+                "nombre": "Kourou",
+                "hoteles": [
+                    "Hoteles para visitantes del centro espacial y costa",
+                    "Posadas familiares y alojamientos funcionales"
+                ]
+            },
+            {
+                "nombre": "Saint-Laurent-du-Maroni",
+                "hoteles": [
+                    "Hospedajes locales y posadas"
+                ]
+            },
+            {
+                "nombre": "Îles du Salut (excursiones)",
+                "hoteles": [
+                    "Tours con alojamiento en Cayenne y visitas de día"
+                ]
+            },
+            {
+                "nombre": "Maripasoula (selva)",
+                "hoteles": [
+                    "Lodges y eco-alojamientos para turismo de selva"
+                ]
+            },
+            {
+                "nombre": "Région Amazone",
+                "hoteles": [
+                    "Eco-lodges y hospedajes remotos"
+                ]
+            }
+        ]
+    },
+    {
+        "pais": "Puerto Rico",
+        "ciudades": [
+            {
+                "nombre": "San Juan",
+                "hoteles": [
+                    "Condado Vanderbilt",
+                    "La Concha Renaissance",
+                    "Hotel El Convento"
+                ]
+            },
+            {
+                "nombre": "Ponce",
+                "hoteles": [
+                    "Hyatt Ponce / Hilton Ponce (según oferta)",
+                    "Hotels boutique en zona histórica"
+                ]
+            },
+            {
+                "nombre": "Rincón",
+                "hoteles": [
+                    "Boutique hotels y posadas para surf y relax",
+                    "Hostales y villas frente al mar"
+                ]
+            },
+            {
+                "nombre": "Isla Verde / Carolina",
+                "hoteles": [
+                    "Resorts grandes y casinos",
+                    "Alojamientos de conveniencia cerca del aeropuerto"
+                ]
+            },
+            {
+                "nombre": "Vieques",
+                "hoteles": [
+                    "Posadas y haciendas frente a playas y bioluminiscencia",
+                    "Eco-lodges y villas privadas"
+                ]
+            },
+            {
+                "nombre": "Culebra",
+                "hoteles": [
+                    "Pequeños hoteles y posadas: acceso a playas prístinas (Flamenco)"
+                ]
+            }
+        ]
+    }
+]

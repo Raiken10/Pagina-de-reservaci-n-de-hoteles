@@ -1,0 +1,30 @@
+{% extends "layout.html" %}
+{% block content %}
+<h2 class="mb-4">Mis Viajes</h2>
+<div class="row mb-3">
+    <div class="col">
+        <a href="/create-trip" class="btn btn-primary">+ Crear Nuevo Viaje</a>
+        <a href="/delete-trips" class="btn btn-danger ms-2">Eliminar Viajes</a>
+    </div>
+</div>
+
+<div class="row">
+    {% for trip in trips %}
+    <div class="col-md-4">
+        <div class="card mb-4 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">{{ trip.nombre }}</h5>
+                <p class="card-text">Fecha: {{ trip.fecha_inicio.strftime('%d/%m/%Y') if trip.fecha_inicio else 'N/A' }} - {{ trip.fecha_fin.strftime('%d/%m/%Y') if trip.fecha_fin else 'N/A' }}</p>
+                <div class="d-flex justify-content-between align-items-baseline">
+                    <div class="btn-group">
+                        <a href="/activities-list/{{ trip.id }}" class="btn btn-outline-secondary">Ver Actividades</a>
+                        <a href="/edit-trip/{{ trip.id }}" class="btn btn-outline-primary text-nowrap">Modificar</a>
+                        <a href="{{ url_for('main.view_checklist', trip_id=trip.id) }}" class="btn btn-info">Ver Checklist</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

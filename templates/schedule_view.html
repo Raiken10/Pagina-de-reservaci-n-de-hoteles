@@ -1,0 +1,174 @@
+{% extends "layout.html" %}
+{% block title %}Horario - {{ trip.nombre }}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1><i class="fas fa-calendar-alt me-3"></i>Horario de Actividades</h1>
+    <p>Vista cronológica de tu viaje a <strong>{{ trip.nombre }}</strong></p>
+</div>
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <div class="btn-group" role="group">
+            <button id="show-cards-btn" type="button" class="btn btn-primary active"><i class="fas fa-th-large me-1"></i>Tarjetas</button>
+            <button id="show-calendar-btn" type="button" class="btn btn-primary"><i class="fas fa-calendar-day me-1"></i>Calendario</button>
+        </div>
+    </div>
+    <a href="{{ url_for('main.activities_list', trip_id=trip_id) }}" class="btn btn-outline-secondary">
+        <i class="fas fa-list me-1"></i>Volver a la Lista
+    </a>
+</div>
+
+<!-- Vista de Tarjetas -->
+<div id="card-view" class="row">
+    {% if activities_by_day %}
+        {# Definimos una lista de colores para rotar en las tarjetas #}
+        {% set card_colors = ['primary', 'success', 'info', 'warning', 'danger', 'dark'] %}
+        
+        {# Ordenamos el diccionario por fecha (clave) para mostrar los días en orden cronológico #}
+        {% for date, daily_activities in activities_by_day.items()|sort %}
+        <div class="col-lg-4 col-md-6 mb-4">
+            <div class="card h-100 shadow-sm">
+                {# Usamos el índice del bucle para seleccionar un color de la lista #}
+                <div class="card-header bg-{{ card_colors[loop.index0 % card_colors|length] }} text-white">
+                    <h5 class="mb-0 fw-bold">{{ date | format_date_es }}</h5> {# Usamos el filtro personalizado #}
+                    <small>{{ date.strftime('%Y') }}</small>
+                </div>
+                <div class="card-body p-0">
+                    <ul class="list-group list-group-flush">
+                        {% for activity in daily_activities %}
+                        <li class="list-group-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <h6 class="mb-1">
+                                    {% if activity.hora %}
+                                        <span class="badge bg-secondary me-2">{{ "%02d"|format(activity.hora.seconds // 3600) }}:{{ "%02d"|format((activity.hora.seconds % 3600) // 60) }}</span>
+                                    {% endif %}
+                                    {{ activity.descripcion.split(':')[0] }}
+                                </h6>
+                                {% if activity.completada %}
+                                    <small><i class="fas fa-check-circle text-success" title="Completada"></i></small>
+                                {% endif %}
+                            </div>
+                            <p class="mb-1 small text-muted">{{ activity.descripcion.split(': ', 1)[1] if ':' in activity.descripcion else '' }}</p>
+                            <small class="text-muted">
+                                {% if activity.ubicacion_actividad %}
+                                    <i class="fas fa-map-marker-alt me-1"></i> {{ activity.ubicacion_actividad }}
+                                {% endif %}
+                                {% if activity.costo > 0 %}
+                                    <span class="ms-2"><i class="fas fa-dollar-sign me-1"></i>{{ "%.2f"|format(activity.costo) }}</span>
+                                {% endif %}
+                            </small>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    {% else %}
+        <div class="col-12">
+            <div class="alert alert-info text-center">
+                <p class="h5">No hay actividades con fecha asignada para mostrar en el horario.</p>
+                <a href="{{ url_for('main.create_activity', trip_id=trip_id) }}" class="btn btn-primary mt-2">Añadir una actividad</a>
+            </div>
+        </div>
+    {% endif %}
+</div>
+
+<!-- Vista de Calendario (inicialmente oculta) -->
+<div id="calendar-view" style="display: none;">
+    <div class="card p-3">
+        <div id='calendar'></div>
+    </div>
+</div>
+
+<!-- Modal para detalles del evento -->
+<div class="modal fade" id="eventDetailModal" tabindex="-1" aria-labelledby="eventDetailModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header bg-light">
+                <h5 class="modal-title" id="eventDetailModalLabel">Detalles de la Actividad</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p><strong>Descripción:</strong> <span id="event-description"></span></p>
+                <p><strong>Ubicación:</strong> <span id="event-location"></span></p>
+                <p><strong>Costo:</strong> $<span id="event-cost"></span></p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<!-- FullCalendar CSS & JS -->
+<link href='https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.css' rel='stylesheet' />
+<script src='https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.js'></script>
+<script src='https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/locales/es.js'></script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const cardView = document.getElementById('card-view');
+    const calendarView = document.getElementById('calendar-view');
+    const showCardsBtn = document.getElementById('show-cards-btn');
+    const showCalendarBtn = document.getElementById('show-calendar-btn');
+    
+    const calendarEl = document.getElementById('calendar');
+    const eventDetailModal = new bootstrap.Modal(document.getElementById('eventDetailModal'));
+
+    const calendar = new FullCalendar.Calendar(calendarEl, {
+        initialView: 'dayGridMonth',
+        locale: 'es',
+        headerToolbar: {
+            left: 'prev,next today',
+            center: 'title',
+            right: 'dayGridMonth,timeGridWeek,listWeek'
+        },
+        events: {{ calendar_events | safe }},
+        eventClick: function(info) {
+            info.jsEvent.preventDefault(); // Evita que el navegador siga un enlace
+            
+            // Llenar el modal con la información del evento
+            document.getElementById('eventDetailModalLabel').innerText = info.event.title;
+            document.getElementById('event-description').innerText = info.event.extendedProps.description || 'No especificada';
+            document.getElementById('event-location').innerText = info.event.extendedProps.location || 'No especificada';
+            document.getElementById('event-cost').innerText = info.event.extendedProps.cost ? info.event.extendedProps.cost.toFixed(2) : '0.00';
+            
+            eventDetailModal.show();
+        },
+        // Estilos para los eventos
+        eventColor: '#667eea',
+        eventTextColor: '#ffffff',
+        height: 'auto' // Ajustar la altura al contenedor
+    });
+
+    // Renderizar el calendario solo la primera vez que se muestra
+    let calendarRendered = false;
+
+    showCardsBtn.addEventListener('click', () => {
+        cardView.style.display = 'flex'; // 'flex' porque es una fila de Bootstrap
+        calendarView.style.display = 'none';
+        showCardsBtn.classList.add('active');
+        showCalendarBtn.classList.remove('active');
+    });
+
+    showCalendarBtn.addEventListener('click', () => {
+        cardView.style.display = 'none';
+        calendarView.style.display = 'block';
+        showCardsBtn.classList.remove('active');
+        showCalendarBtn.classList.add('active');
+        
+        if (!calendarRendered) {
+            calendar.render();
+            calendarRendered = true;
+        } else {
+            // Si ya está renderizado, solo actualiza su tamaño
+            calendar.updateSize();
+        }
+    });
+});
+</script>
+{% endblock %}

@@ -1,0 +1,270 @@
+{% extends "layout.html" %}
+{% block title %}Crear Nuevo Viaje{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1><i class="fas fa-plus-circle me-3"></i>Crear Nuevo Viaje</h1>
+    <p>Planifica tu próxima aventura con todos los detalles</p>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header bg-light">
+                <h5 class="mb-0"><i class="fas fa-plane me-2"></i>Información del Viaje</h5>
+            </div>
+            <div class="card-body p-4">
+                <form method="POST" action="{{ url_for('main.create_trip') }}" autocomplete="off">
+
+                    <!-- ======================== PAÍS ======================== -->
+                    <div class="mb-4">
+                        <label for="country_select" class="form-label">
+                            <i class="fas fa-globe-americas me-1"></i>País <span class="text-danger">*</span>
+                        </label>
+                        <select id="country_select" name="pais_seleccionado" class="form-select" required>
+                            <option value="">-- Selecciona un país --</option>
+                        </select>
+                    </div>
+
+                    <!-- ======================== CIUDAD ======================== -->
+                    <div class="mb-4">
+                        <label for="city_select" class="form-label">
+                            <i class="fas fa-city me-1"></i>Ciudad <span class="text-danger">*</span>
+                        </label>
+                        <select id="city_select" name="ciudad_seleccionada" class="form-select" required disabled>
+                            <option value="">-- Selecciona primero un país --</option>
+                        </select>
+                    </div>
+
+                    <!-- ======================== HOTEL ======================== -->
+                    <div class="mb-4">
+                        <label for="hotel_select" class="form-label">
+                            <i class="fas fa-hotel me-1"></i>Hotel <small class="text-muted">(Opcional)</small>
+                        </label>
+                        <select id="hotel_select" name="hotel_seleccionado" class="form-select" disabled>
+                            <option value="">-- Selecciona primero una ciudad --</option>
+                        </select>
+                    </div>
+
+                    <!-- ======================== NOMBRE ======================== -->
+                    <div class="mb-4">
+                        <label for="nombre_viaje" class="form-label">
+                            <i class="fas fa-tag me-1"></i>Nombre del Viaje <small class="text-muted">(Opcional)</small>
+                        </label>
+                        <input type="text" id="nombre_viaje" name="nombre_viaje" class="form-control"
+                               oninput="this.value = this.value.replace(/\b\w/g, l => l.toUpperCase())"
+                               placeholder="Se autogenerará si lo dejas vacío">
+                        <small class="form-text text-muted">Ej: Viaje a París, Vacaciones en la Playa</small>
+                    </div>
+
+                    <!-- ======================== FECHAS ======================== -->
+                    <div class="mb-4">
+                        <label class="form-label">
+                            <i class="fas fa-calendar-alt me-1"></i>Fechas del Viaje <span class="text-danger">*</span>
+                        </label>
+                        <div class="row">
+                            <div class="col-md-6 mb-3 mb-md-0">
+                                <label for="fecha_inicio" class="form-label small">Fecha de Inicio</label>
+                                <input type="date" name="fecha_inicio" id="fecha_inicio" class="form-control" required onchange="validateDate(this)">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="fecha_fin" class="form-label small">Fecha de Fin</label>
+                                <input type="date" name="fecha_fin" id="fecha_fin" class="form-control" required onchange="validateDate(this)">
+                            </div>
+                        </div>
+                        <small id="date_error" class="form-text text-danger" style="display:none;"></small>
+                    </div>
+
+                    <hr class="my-4">
+
+                    <div class="d-flex justify-content-between">
+                        <a href="{{ url_for('main.dashboard') }}" class="btn btn-outline-secondary">
+                            <i class="fas fa-arrow-left me-1"></i>Cancelar
+                        </a>
+                        <button type="submit" class="btn btn-success">
+                            <i class="fas fa-save me-1"></i>Guardar Viaje
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- ========================================================= -->
+<!--  BLOQUE JSON SEGURO (NO ES JAVASCRIPT, SIN ERRORES VS CODE)  -->
+<!-- ========================================================= -->
+<script id="preselect-data" type="application/json">
+{
+    "selected_country": {{ selected_country|default(None)|tojson }},
+    "selected_city": {{ selected_city|default(None)|tojson }},
+    "selected_hotel": {{ selected_hotel|default(None)|tojson }}
+}
+</script>
+
+<!-- ========================================================= -->
+<!--  JAVASCRIPT REAL (limpio, sin plantillas incrustadas)      -->
+<!-- ========================================================= -->
+<script>
+    // Leer datos preseleccionados del backend
+    const preElement = document.getElementById("preselect-data");
+    let PRESELECT = {};
+    try {
+        PRESELECT = JSON.parse(preElement.textContent);
+    } catch(e) {
+        PRESELECT = {};
+    }
+
+    // Elementos
+    const countrySelect = document.getElementById('country_select');
+    const citySelect = document.getElementById('city_select');
+    const hotelSelect = document.getElementById('hotel_select');
+    const fechaInicio = document.getElementById('fecha_inicio');
+    const fechaFin = document.getElementById('fecha_fin');
+    const dateError = document.getElementById('date_error');
+
+    const MIN_DATE_JS = new Date(2025, 9, 1); // Octubre
+
+    function formatDate(date) {
+        let d = new Date(date),
+            month = ('0' + (d.getMonth() + 1)).slice(-2),
+            day = ('0' + d.getDate()).slice(-2),
+            year = d.getFullYear();
+        return `${year}-${month}-${day}`;
+    }
+
+    function validateDate(input) {
+        const value = input.value;
+        dateError.style.display = 'none';
+
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+            dateError.textContent = "Formato inválido. Usa el selector.";
+            dateError.style.display = 'block';
+            input.setCustomValidity("invalid");
+            return;
+        }
+
+        const year = parseInt(value.split('-')[0], 10);
+        if (year < 2025 || year > 9999) {
+            dateError.textContent = "Año inválido. Debe ser >= 2025.";
+            dateError.style.display = 'block';
+            input.setCustomValidity("invalid");
+            return;
+        }
+
+        if (new Date(value) < MIN_DATE_JS) {
+            dateError.textContent = "No puede ser antes del 01/10/2025.";
+            dateError.style.display = 'block';
+            input.setCustomValidity("invalid");
+            return;
+        }
+
+        input.setCustomValidity("");
+    }
+
+    // Carga inicial
+    document.addEventListener("DOMContentLoaded", () => {
+
+        // Asignar fecha mínima
+        const minStr = formatDate(MIN_DATE_JS);
+        fechaInicio.min = minStr;
+        fechaFin.min = minStr;
+
+        // ==== Cargar países ====
+        fetch("/api/get-countries")
+            .then(res => res.json())
+            .then(countries => {
+                countrySelect.innerHTML = `<option value="">-- Selecciona un país --</option>`;
+                countries.forEach(c => {
+                    let opt = document.createElement("option");
+                    opt.value = c.name;
+                    opt.textContent = c.name;
+                    countrySelect.appendChild(opt);
+                });
+
+                // Si backend devolvió selección previa:
+                if (PRESELECT.selected_country) {
+                    countrySelect.value = PRESELECT.selected_country;
+                    loadCitiesForCountry(PRESELECT.selected_country, true);
+                }
+            });
+    });
+
+    // Evento cambio país
+    countrySelect.addEventListener("change", () => {
+        const pais = countrySelect.value;
+        if (!pais) {
+            citySelect.innerHTML = `<option value="">-- Selecciona primero un país --</option>`;
+            citySelect.disabled = true;
+            hotelSelect.innerHTML = `<option value="">-- Selecciona primero una ciudad --</option>`;
+            hotelSelect.disabled = true;
+            return;
+        }
+        loadCitiesForCountry(pais, false);
+    });
+
+    // Cargar ciudades
+    function loadCitiesForCountry(pais, trySelectExisting) {
+        citySelect.disabled = true;
+        citySelect.innerHTML = `<option value="">Cargando ciudades...</option>`;
+        hotelSelect.disabled = true;
+
+        fetch(`/api/get-cities-by-country/${encodeURIComponent(pais)}`)
+            .then(res => res.json())
+            .then(data => {
+                citySelect.innerHTML = `<option value="">-- Selecciona una ciudad --</option>`;
+                data.ciudades.forEach(c => {
+                    let opt = document.createElement("option");
+                    opt.value = c;
+                    opt.textContent = c;
+                    citySelect.appendChild(opt);
+                });
+
+                citySelect.disabled = false;
+
+                if (trySelectExisting && PRESELECT.selected_city) {
+                    citySelect.value = PRESELECT.selected_city;
+                    loadHotelsForCity(PRESELECT.selected_city, true);
+                }
+            });
+    }
+
+    // Evento cambio ciudad
+    citySelect.addEventListener("change", () => {
+        const c = citySelect.value;
+        if (!c) {
+            hotelSelect.innerHTML = `<option value="">-- Selecciona primero una ciudad --</option>`;
+            hotelSelect.disabled = true;
+            return;
+        }
+        loadHotelsForCity(c, false);
+    });
+
+    // Cargar hoteles
+    function loadHotelsForCity(ciudad, trySelectExisting) {
+        hotelSelect.disabled = true;
+        hotelSelect.innerHTML = `<option value="">Cargando hoteles...</option>`;
+
+        fetch(`/api/get-hotels/${encodeURIComponent(ciudad)}`)
+            .then(res => res.json())
+            .then(data => {
+                hotelSelect.innerHTML = `<option value="">-- Selecciona un hotel (opcional) --</option>`;
+
+                data.hoteles.forEach(h => {
+                    let opt = document.createElement("option");
+                    opt.value = h;
+                    opt.textContent = h;
+                    hotelSelect.appendChild(opt);
+                });
+
+                hotelSelect.disabled = false;
+
+                if (trySelectExisting && PRESELECT.selected_hotel) {
+                    hotelSelect.value = PRESELECT.selected_hotel;
+                }
+            });
+    }
+</script>
+
+{% endblock %}

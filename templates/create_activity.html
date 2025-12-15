@@ -1,0 +1,55 @@
+{% extends "layout.html" %}
+{% block content %}
+<h2>Crear Nueva Actividad para: {{ trip.nombre }}</h2>
+
+<div class="row">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ category }}" role="alert">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+</div>
+
+<form method="POST" action="{{ url_for('main.create_activity', trip_id=trip_id) }}">
+
+    <div class="mb-3">
+        <label for="nombre_actividad">Nombre de la Actividad (Requerido)</label>
+        <input type="text" name="nombre_actividad" id="nombre_actividad" class="form-control" required>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label for="fecha_hora">Fecha y Hora (Requerido)</label>
+            {# Añadimos el atributo 'max' para limitar la fecha en el calendario #}
+            <input type="datetime-local" name="fecha_hora" id="fecha_hora" class="form-control" required min="{{ trip.fecha_inicio.strftime('%Y-%m-%d') }}T00:00" max="{{ trip.fecha_fin.strftime('%Y-%m-%d') }}T23:59">
+        </div>
+        <div class="col-md-6 mb-3">
+            <label for="ciudad">Ubicación / Ciudad</label>
+            <input type="text" name="ciudad" id="ciudad" class="form-control" placeholder="Ej: Museo del Prado, Madrid">
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <label for="descripcion">Descripción (Requerido)</label>
+        <textarea name="descripcion" id="descripcion" class="form-control" rows="3" required></textarea>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label for="costo">Costo Estimado</label>
+            <input type="number" step="0.01" name="costo" id="costo" class="form-control" value="0.00">
+        </div>
+        <div class="col-md-6 mb-3 d-flex align-items-end">
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="checkbox" name="completada" id="completada" value="1">
+                <label class="form-check-label" for="completada">Completada (Checklist)</label>
+            </div>
+        </div>
+    </div>
+    
+    <button type="submit" class="btn btn-success w-100">Guardar Actividad</button>
+    <a href="{{ url_for('main.activities_list', trip_id=trip_id) }}" class="btn btn-secondary mt-2">Cancelar</a>
+</form>
+{% endblock %}

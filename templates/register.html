@@ -1,0 +1,43 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">Registro</div>
+            <div class="card-body">
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        {% for category, message in messages %}
+                            <div class="alert alert-{{ category }}" role="alert">{{ message }}</div>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+                <form method="POST" action="{{ url_for('main.register') }}">
+                    
+                    <div class="mb-3">
+                        <label>Nombre de Usuario</label>
+                        <input type="text" name="username" class="form-control" 
+                               oninput="this.value = this.value.replace(/\b\w/g, l => l.toUpperCase())" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label>Email (Siempre minúsculas)</label>
+                        <input type="email" name="email" class="form-control" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label>Contraseña (6-9 caracteres)</label>
+                        <input type="password" name="password" class="form-control" 
+                               minlength="6" maxlength="9" 
+                               placeholder="Debe tener entre 6 y 9 caracteres" required>
+                        <small class="text-muted">La contraseña debe tener entre 6 y 9 caracteres.</small>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-success w-100">Registrarse</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

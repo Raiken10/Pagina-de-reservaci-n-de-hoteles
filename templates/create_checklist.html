@@ -1,0 +1,260 @@
+{% extends "layout.html" %}
+{% block title %}Crear Checklist - {{ trip.nombre }}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1><i class="fas fa-clipboard-list me-3"></i>Crear Checklist</h1>
+    <p>Organiza los elementos esenciales para tu viaje a <strong>{{ trip.nombre }}</strong></p>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-lg-10">
+        <div class="card shadow-lg border-0">
+            <div class="card-header bg-gradient-primary text-white position-relative overflow-hidden">
+                <div class="position-absolute top-0 end-0 opacity-25">
+                    <i class="fas fa-check-double fa-3x"></i>
+                </div>
+                <h5 class="mb-0 fw-bold">
+                    <i class="fas fa-list-check me-2"></i>Elementos del Checklist
+                </h5>
+                <small class="opacity-75">Añade todo lo que necesitas recordar para tu viaje</small>
+            </div>
+
+            <div class="card-body p-4">
+                <form method="POST" action="{{ url_for('main.create_checklist', trip_id=trip_id) }}">
+                    <!-- Lista de items -->
+                    <div id="checklist-items" class="mb-4">
+                        {% if checklist_items %}
+                            {% for item in checklist_items %}
+                            <div class="item-input mb-3 animate__animated animate__fadeInUp">
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light border-end-0">
+                                        <i class="fas fa-circle-check text-success"></i>
+                                    </span>
+                                    <input type="text" name="items" class="form-control border-start-0 ps-0"
+                                           value="{{ item }}" placeholder="Ej: Pasaporte, Cargador, etc." required>
+                                    <button type="button" class="btn btn-outline-danger border-start-0"
+                                            onclick="removeItem(this)" data-bs-toggle="tooltip" title="Eliminar elemento">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        {% else %}
+                            <!-- Campo inicial si no hay items -->
+                            <div class="item-input mb-3 animate__animated animate__fadeInUp">
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light border-end-0">
+                                        <i class="fas fa-circle-check text-success"></i>
+                                    </span>
+                                    <input type="text" name="items" class="form-control border-start-0 ps-0"
+                                           placeholder="Ej: Pasaporte, Cargador, etc." required>
+                                    <button type="button" class="btn btn-outline-danger border-start-0"
+                                            onclick="removeItem(this)" data-bs-toggle="tooltip" title="Eliminar elemento">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <!-- Botón para añadir elementos -->
+                    <div class="text-center mb-4">
+                        <button type="button" id="add-item" class="btn btn-outline-primary btn-lg px-4 py-2 shadow-sm">
+                            <i class="fas fa-plus-circle me-2"></i>Añadir Elemento
+                        </button>
+                    </div>
+
+                    <!-- Sugerencias rápidas -->
+                    <div class="mb-4">
+                        <h6 class="text-muted mb-3">
+                            <i class="fas fa-lightbulb me-1"></i>Sugerencias rápidas:
+                        </h6>
+                        <div class="row g-2">
+                            <div class="col-md-6 col-lg-3">
+                                <button type="button" class="btn btn-sm btn-outline-secondary w-100 quick-add" data-item="Pasaporte">
+                                    <i class="fas fa-passport me-1"></i>Pasaporte
+                                </button>
+                            </div>
+                            <div class="col-md-6 col-lg-3">
+                                <button type="button" class="btn btn-sm btn-outline-secondary w-100 quick-add" data-item="Cargador">
+                                    <i class="fas fa-plug me-1"></i>Cargador
+                                </button>
+                            </div>
+                            <div class="col-md-6 col-lg-3">
+                                <button type="button" class="btn btn-sm btn-outline-secondary w-100 quick-add" data-item="Ropa cómoda">
+                                    <i class="fas fa-tshirt me-1"></i>Ropa
+                                </button>
+                            </div>
+                            <div class="col-md-6 col-lg-3">
+                                <button type="button" class="btn btn-sm btn-outline-secondary w-100 quick-add" data-item="Medicamentos">
+                                    <i class="fas fa-pills me-1"></i>Medicamentos
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr class="my-4">
+
+                    <!-- Botones de acción -->
+                    <div class="d-flex justify-content-between align-items-center">
+                        <a href="{{ url_for('main.dashboard') }}" class="btn btn-outline-secondary btn-lg">
+                            <i class="fas fa-arrow-left me-2"></i>Volver al Dashboard
+                        </a>
+                        <div>
+                            <button type="submit" class="btn btn-success btn-lg me-2 shadow">
+                                <i class="fas fa-save me-2"></i>Guardar Checklist
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Footer de la card -->
+            <div class="card-footer bg-light text-center">
+                <small class="text-muted">
+                    <i class="fas fa-info-circle me-1"></i>
+                    Puedes editar esta lista más tarde desde el dashboard
+                </small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.bg-gradient-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.input-group-text {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+}
+
+.btn-outline-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+}
+
+.quick-add {
+    transition: all 0.3s ease;
+}
+
+.quick-add:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+}
+
+.item-input {
+    animation-duration: 0.5s;
+}
+
+.card {
+    border-radius: 20px !important;
+}
+
+.card-header {
+    border-radius: 20px 20px 0 0 !important;
+    border: none;
+}
+
+.card-footer {
+    border-radius: 0 0 20px 20px !important;
+    border: none;
+}
+
+@media (max-width: 768px) {
+    .page-header h1 {
+        font-size: 1.8rem;
+    }
+
+    .btn-lg {
+        padding: 0.5rem 1rem;
+        font-size: 1rem;
+    }
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Inicializar tooltips
+    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+    var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+        return new bootstrap.Tooltip(tooltipTriggerEl);
+    });
+
+    // Función para añadir elementos
+    document.getElementById('add-item').addEventListener('click', function() {
+        addNewItem();
+    });
+
+    // Función para añadir sugerencias rápidas
+    document.querySelectorAll('.quick-add').forEach(button => {
+        button.addEventListener('click', function() {
+            const itemText = this.getAttribute('data-item');
+            addNewItem(itemText);
+        });
+    });
+
+    function addNewItem(value = '') {
+        const container = document.getElementById('checklist-items');
+        const newItem = document.createElement('div');
+        newItem.className = 'item-input mb-3 animate__animated animate__fadeInUp';
+        newItem.innerHTML = `
+            <div class="input-group">
+                <span class="input-group-text bg-light border-end-0">
+                    <i class="fas fa-circle-check text-success"></i>
+                </span>
+                <input type="text" name="items" class="form-control border-start-0 ps-0"
+                       placeholder="Ej: Pasaporte, Cargador, etc." value="${value}" required>
+                <button type="button" class="btn btn-outline-danger border-start-0"
+                        onclick="removeItem(this)" data-bs-toggle="tooltip" title="Eliminar elemento">
+                    <i class="fas fa-trash"></i>
+                </button>
+            </div>
+        `;
+        container.appendChild(newItem);
+
+        // Re-inicializar tooltips para el nuevo elemento
+        var newTooltipTriggerList = [].slice.call(newItem.querySelectorAll('[data-bs-toggle="tooltip"]'));
+        var newTooltipList = newTooltipTriggerList.map(function (tooltipTriggerEl) {
+            return new bootstrap.Tooltip(tooltipTriggerEl);
+        });
+    }
+});
+
+function removeItem(button) {
+    const container = document.getElementById('checklist-items');
+    if (container.children.length > 1) {
+        // Animación de salida
+        button.closest('.item-input').classList.add('animate__fadeOutLeft');
+        setTimeout(() => {
+            button.closest('.item-input').remove();
+        }, 300);
+    } else {
+        // Mostrar alerta moderna
+        showAlert('Debes tener al menos un elemento en la lista.', 'warning');
+    }
+}
+
+function showAlert(message, type) {
+    const alertDiv = document.createElement('div');
+    alertDiv.className = `alert alert-${type} alert-dismissible fade show position-fixed`;
+    alertDiv.style.cssText = 'top: 20px; right: 20px; z-index: 9999; min-width: 300px;';
+    alertDiv.innerHTML = `
+        <i class="fas fa-exclamation-triangle me-2"></i>
+        ${message}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    `;
+
+    document.body.appendChild(alertDiv);
+
+    // Auto-remover después de 3 segundos
+    setTimeout(() => {
+        if (alertDiv.parentNode) {
+            alertDiv.remove();
+        }
+    }, 3000);
+}
+</script>
+
+{% endblock %}

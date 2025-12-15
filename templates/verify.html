@@ -1,0 +1,15 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-4 text-center">
+        <h3>Verificación de Identidad</h3>
+        <p>Hemos enviado un código a tu correo.</p>
+        <form method="POST" action="/verify">
+            <div class="mb-3">
+                <input type="text" name="code" class="form-control text-center fs-3" placeholder="123456" maxlength="6" required>
+            </div>
+            <button type="submit" class="btn btn-warning w-100">Verificar</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="container mt-4">
+    <h2>Eliminar Actividades de: {{ trip.nombre }}</h2>
+    <p>Selecciona las actividades que deseas eliminar permanentemente.</p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    {% if activities %}
+    <form method="POST" action="{{ url_for('main.delete_activities', trip_id=trip_id) }}">
+        <ul class="list-group mb-3">
+            {% for activity in activities %}
+            <li class="list-group-item">
+                <input class="form-check-input me-2" type="checkbox" name="activity_ids" value="{{ activity.id }}" id="activity-{{ activity.id }}">
+                <label class="form-check-label" for="activity-{{ activity.id }}">{{ activity.descripcion }} ({{ activity.fecha.strftime('%d/%m/%Y') }})</label>
+            </li>
+            {% endfor %}
+        </ul>
+        <button type="submit" class="btn btn-danger" onclick="return confirm('¿Estás seguro de que quieres eliminar las actividades seleccionadas? Esta acción no se puede deshacer.')">Eliminar Seleccionadas</button>
+        <a href="{{ url_for('main.activities_list', trip_id=trip_id) }}" class="btn btn-secondary">Cancelar</a>
+    </form>
+    {% else %}
+    <div class="alert alert-info">No hay actividades para eliminar.</div>
+    <a href="{{ url_for('main.activities_list', trip_id=trip_id) }}" class="btn btn-primary">Volver al Itinerario</a>
+    {% endif %}
+</div>
+{% endblock %}
+

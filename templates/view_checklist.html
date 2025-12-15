@@ -1,0 +1,118 @@
+{% extends "layout.html" %}
+{% block title %}Checklist - {{ trip.nombre }}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1><i class="fas fa-clipboard-check me-3"></i>Checklist</h1>
+    <p>Revisa y marca los elementos completados para {{ trip.nombre }}</p>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header bg-light">
+                <div class="d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0"><i class="fas fa-map-marker-alt me-2"></i>{{ trip.nombre }}</h5>
+                    <a href="{{ url_for('main.create_checklist', trip_id=trip.id) }}" class="btn btn-outline-primary btn-sm">
+                        <i class="fas fa-edit me-1"></i>Editar Checklist
+                    </a>
+                </div>
+            </div>
+            <div class="card-body">
+                {% if checklist_items %}
+                    <div id="progress-section">
+                        <h6 class="text-muted fw-bold">Progreso</h6>
+                        <div class="progress mb-4" style="height: 25px;">
+                            <div id="checklist-progress-bar" class="progress-bar bg-success progress-bar-striped progress-bar-animated fw-bold" role="progressbar" style="width: 0%;" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">0%</div>
+                        </div>
+                        <hr class="my-4">
+                    </div>
+                    <form action="{{ url_for('main.update_checklist', trip_id=trip.id) }}" method="POST">
+                        <div class="mb-4">
+                            <ul class="list-group list-group-flush">
+                                {% for item in checklist_items %}
+                                    <li class="list-group-item border-0 px-0 py-3">
+                                        <div class="form-check d-flex align-items-center">
+                                            <input class="form-check-input me-3" type="checkbox" name="completed_items" value="{{ item.id }}" id="item-{{ item.id }}" {% if item.completado %}checked{% endif %} style="transform: scale(1.2);">
+                                            <label class="form-check-label flex-grow-1 {% if item.completado %}completed-item{% endif %}" for="item-{{ item.id }}">
+                                                <i class="fas {% if item.completado %}fa-check-circle text-success{% else %}fa-circle text-muted{% endif %} me-2"></i>
+                                                {{ item.item }}
+                                            </label>
+                                        </div>
+                                    </li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+
+                        <div class="d-flex justify-content-between">
+                            <a href="{{ url_for('main.dashboard') }}" class="btn btn-outline-secondary">
+                                <i class="fas fa-arrow-left me-1"></i>Volver al Dashboard
+                            </a>
+                            <button type="submit" class="btn btn-success">
+                                <i class="fas fa-save me-1"></i>Guardar Cambios
+                            </button>
+                        </div>
+                    </form>
+                {% else %}
+                    <div class="text-center py-5">
+                        <i class="fas fa-clipboard-list fa-3x text-muted mb-3"></i>
+                        <h5 class="text-muted">Aún no has creado un checklist</h5>
+                        <p class="text-muted mb-4">Organiza los elementos esenciales para tu viaje</p>
+                        <a href="{{ url_for('main.create_checklist', trip_id=trip.id) }}" class="btn btn-primary">
+                            <i class="fas fa-plus me-1"></i>Crear Checklist Ahora
+                        </a>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const checkboxes = document.querySelectorAll('input[name="completed_items"]');
+    const progressBar = document.getElementById('checklist-progress-bar');
+    const progressSection = document.getElementById('progress-section');
+
+    function updateProgress() {
+        const totalItems = checkboxes.length;
+        if (totalItems === 0) {
+            if(progressSection) {
+                progressSection.style.display = 'none';
+            }
+            return;
+        }
+
+        const completedItems = document.querySelectorAll('input[name="completed_items"]:checked').length;
+        const percentage = Math.round((completedItems / totalItems) * 100);
+
+        progressBar.style.width = percentage + '%';
+        progressBar.textContent = percentage + '% Completado';
+        progressBar.setAttribute('aria-valuenow', percentage);
+    }
+
+    checkboxes.forEach(checkbox => {
+        checkbox.addEventListener('change', function() {
+            updateProgress();
+            const label = document.querySelector(`label[for="${this.id}"]`);
+            const icon = label.querySelector('i.fas');
+
+            if (this.checked) {
+                label.classList.add('completed-item');
+                icon.classList.replace('fa-circle', 'fa-check-circle');
+                icon.classList.replace('text-muted', 'text-success');
+            } else {
+                label.classList.remove('completed-item');
+                icon.classList.replace('fa-check-circle', 'fa-circle');
+                icon.classList.replace('text-success', 'text-muted');
+            }
+        });
+    });
+
+    // Calcula el progreso inicial al cargar la página
+    updateProgress();
+});
+</script>
+{% endblock %}
